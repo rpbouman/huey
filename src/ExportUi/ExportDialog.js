@@ -594,6 +594,13 @@ class ExportDialog {
             'Compression'
           ];
           break;
+        case 'exportXlsx':
+          uiSettingsToCopyForTab = [
+            'IncludeHeaders',
+            'Sheet',
+            'SheetRowLimit'
+          ];
+          break;
         case 'exportParquet':
           uiSettingsToCopyForTab = [
             'Compression'
