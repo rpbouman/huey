@@ -169,6 +169,24 @@ Items that encountered an error are indicated by red progressbars. In case of er
 
 Successful actions are indicated by green progressbars. Successfully loaded files are available in the Datasources tab, from where you can start exploring their contents by clicking the explore button ![explore button](https://github.com/rpbouman/huey/assets/647315/7b67ff2d-5cec-44e0-91d4-e670d38487c1). As a convenience, the explore button is also present in the upload dialog.
 
+#### Importing a Windows-31J CSV
+
+If an upload reports invalid UTF-8 and the data publisher identifies the file as Windows-31J (CP932), write a separate UTF-8 copy before uploading. Use the encoding specified by the publisher. Skipping records with decoding errors can drop data.
+
+You can try this with [the original Windows-31J park-equipment CSV](https://spreadsheettoapp.ai/examples/kanazawa-park-equipment/equipment-source.csv), a byte-for-byte copy of [Kanazawa's public park-equipment dataset](https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172014-koenyugu). Save it as `equipment-source.csv` and run this command from the download folder.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+source = Path("equipment-source.csv")
+destination = Path("equipment-utf8.csv")
+destination.write_bytes(source.read_bytes().decode("cp932").encode("utf-8"))
+PY
+```
+
+Upload `equipment-utf8.csv` in Huey. The example loads 576 data rows, with `公園名` as the first column and `馬場児童公園` among its values.
+
 #### Datasource Tab
 Successfully upload files are added to the Datasource tab.
 Each Datasource has a couple of buttons to work with the datasource:
