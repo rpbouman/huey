@@ -819,6 +819,9 @@ class PivotTableUi extends EventEmitter {
     if (doCellHeaders) {
       var cellsAxis = queryModel.getCellsAxis();
       cellsAxisItems = cellsAxis.getItems();
+      if (cellsAxisItems.length === 0){
+        doCellHeaders = false;
+      }
     }
 
     var tupleIndex = 0;
@@ -1985,7 +1988,7 @@ class PivotTableUi extends EventEmitter {
     var numHeaderItems;
     numHeaderItems = rowsAxisItems.length;
     if (cellHeadersAxis === QueryModel.AXIS_ROWS) {
-      if (cellsAxisItems.length){
+      if (columnsAxisItems.length || cellsAxisItems.length){
         numHeaderItems += 1;
       }
     }
