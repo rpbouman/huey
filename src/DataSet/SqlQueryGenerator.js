@@ -752,6 +752,9 @@ class SqlQueryGenerator {
       const newItem = Object.assign( {}, item );
       if ( QueryAxisItem.isAxisAggregate(item) ){
         newItem.columnName = QueryAxisItem.getCaptionForQueryAxisItem( item )
+        // The inner query already applied these expressions before aggregating.
+        delete newItem.memberExpressionPath;
+        delete newItem.derivation;
         delete newItem['aggregator'];
       }
       return newItem;
